@@ -5,6 +5,6 @@ import { defineConfig } from "astro/config";
 
 export default defineConfig({
   // Update when a custom domain is attached
-  site: "https://fugue.vercel.app",
+  site: "https://fugue-ten.vercel.app",
   integrations: [mdx(), sitemap()],
 });

@@ -1,0 +1,39 @@
+---
+order: 3
+no: 之三
+title: SL = L 与 zig-zag 乘积
+en: Reingold's undirected connectivity in log-space
+thesis: 只用「一页草稿纸」，判定任意大图的连通性。
+meta: 2004 · Omer Reingold · SL = L · 空间 O(log n) · Gödel Prize 2009
+vizzes:
+  - name: zigzag
+    ariaLabel: 三个阶段循环展示：圈图、平方后的图、zig-zag 乘积后的图，下方谱隙条随之变化
+    caption: >-
+      循环演示核心迭代：平方（G²）让谱隙翻倍但度数暴涨；与小图 H 做 zig-zag
+      乘积把度数压回常数、谱隙几乎不丢。O(log n) 轮后，任意图被改造成 expander。
+refs:
+  - label: JACM 2008
+    title: Undirected Connectivity in Log-Space
+    authors: Omer Reingold
+    venue: Journal of the ACM 55(4)
+    url: https://doi.org/10.1145/1391289.1391291
+    note: SL = L 的期刊版；2005 年 STOC 最佳论文、2009 年 Gödel 奖。
+  - label: PDF · 作者版
+    title: Undirected Connectivity in Log-Space（作者稿）
+    authors: omereingold.wordpress.com
+    venue: 全文 PDF
+    url: https://omereingold.wordpress.com/wp-content/uploads/2014/10/sl.pdf
+    note: Reingold 主页上的免费全文。
+plain:
+  daily: 在一座巨大迷宫里判断「从 A 到底能不能走到 B」，但你身上只有一张便利贴可以做笔记。
+  how: >-
+    先把糟糕的迷宫原地改造成「哪儿都离哪儿不远」的迷宫（不用把新迷宫画下来，走到哪儿现算哪儿），改造完穷举短路径就够了。
+  why: >-
+    内存极小的设备——路由器、芯片验证器——也能做全局判断。它还是「随机性不是必需品」这一信念的里程碑证据。
+snippet: zigzag
+codeCaption: 整张改造后的图从未被写下来：它只在旋转映射的递归展开里瞬时存在。
+---
+
+问题本身小学生能懂：无向图里 s 和 t 连不连通？用 BFS 判定很容易，但那要 O(n) 空间。Reingold 证明 **O(log n) 空间就够**——相当于处理十亿节点的图，草稿纸只准写三十个字。
+
+核心构造是 zig-zag 图乘积：反复「平方提谱隙、zig-zag 降度数」，把任意图原地改造成常数度的 expander——而 expander 的直径只有 O(log n)，穷举所有短路径恰好只需对数空间。证明不长，但每一步背后压着谱图论十几年的积累，属于那种**每个符号都认识、连起来完全不知道为什么会想到**的构造。

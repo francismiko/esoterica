@@ -1,0 +1,80 @@
+---
+import { getCollection, render } from "astro:content";
+import Cite from "../../components/Cite.astro";
+import PlainTalk from "../../components/PlainTalk.astro";
+import Sidebar from "../../components/Sidebar.astro";
+import Viz from "../../components/Viz.astro";
+import Base from "../../layouts/Base.astro";
+import { SNIPPETS } from "../../lib/snippets";
+import { volumeOf } from "../../lib/volumes";
+
+export async function getStaticPaths() {
+  const all = await getCollection("chapters");
+  return all.map((entry) => {
+    const [vol, chapter] = entry.id.split("/");
+    return { params: { vol, chapter }, props: { entry } };
+  });
+}
+
+const { vol, chapter } = Astro.params;
+const { entry } = Astro.props;
+const volume = volumeOf(vol);
+if (!volume) throw new Error(`Unknown volume: ${vol}`);
+const { Content } = await render(entry);
+
+const siblings = (await getCollection("chapters", (c) => c.id.startsWith(`${vol}/`))).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const nav = siblings.map((c) => ({
+  id: c.id.split("/")[1],
+  no: c.data.no,
+  title: c.data.title,
+}));
+const idx = nav.findIndex((c) => c.id === chapter);
+const prev = idx > 0 ? nav[idx - 1] : null;
+const next = idx < nav.length - 1 ? nav[idx + 1] : null;
+const d = entry.data;
+const snippetHtml = (SNIPPETS as Record<string, string>)[d.snippet];
+if (!snippetHtml) throw new Error(`Unknown snippet key: ${d.snippet}`);
+---
+
+<Base title={`${d.title} · ${volume.name} · 深奥集`} description={d.thesis}>
+  <div class="shell">
+    <Sidebar volKey={vol} activeId={chapter} chapters={nav} />
+    <main>
+      <div class="page">
+        <section class="chapter pagein" id={chapter}>
+          <header class="ch-head">
+            <div class="ch-no kai">{d.no}</div>
+            <div>
+              <h2>{d.title}<span class="ch-en">{d.en}</span></h2>
+              <p class="ch-thesis">{d.thesis}</p>
+              <p class="ch-meta">{d.meta}</p>
+              <p class="refs">
+                {d.refs.map((r) => <Cite {...r} />)}
+              </p>
+            </div>
+          </header>
+          {d.vizzes.map((v) => <Viz {...v} />)}
+          <div class="prose">
+            <Content />
+          </div>
+          <PlainTalk {...d.plain} />
+          <figure class="code">
+            <pre><code set:html={snippetHtml} /></pre>
+            <figcaption>{d.codeCaption}</figcaption>
+          </figure>
+        </section>
+        <nav class="pager" aria-label="翻页">
+          <a class="pg-prev" href={prev ? `/${vol}/${prev.id}/` : `/${vol}/`} data-key-prev>
+            ← {prev ? `${prev.no} · ${prev.title}` : "卷首 · 目录"}
+          </a>
+          <span class="pg-pos">{idx + 1} ／ {nav.length}</span>
+          <a class="pg-next" href={next ? `/${vol}/${next.id}/` : `/${vol}/`} data-key-next>
+            {next ? `${next.no} · ${next.title}` : "回到卷首"} →
+          </a>
+        </nav>
+      </div>
+    </main>
+  </div>
+</Base>

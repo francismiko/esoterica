@@ -1,0 +1,36 @@
+---
+order: 2
+no: 之二
+title: 傅里叶变换
+en: Fourier transform & FFT
+thesis: 任何信号都是圆周运动之和——1807 年的这个念头，如今运行在每一部手机里。
+meta: 1807 Fourier · 1965 Cooley–Tukey FFT O(n log n) · 高斯 1805 年手稿已有雏形 · 数字世界的通用底座
+vizzes:
+  - name: fourier
+    ariaLabel: 五个转速不同的圆首尾相接，笔尖描出方波；圆的数量周期性增加，波形越来越方
+    caption: >-
+      真实的傅里叶级数部分和：转速为 1、3、5、7、9 的圆首尾相接，笔尖画出方波。
+      圆越多波越方——但每个直角上 9% 的过冲（Gibbs 现象）永不消失，这是逼近理论亲手立下的碑。
+refs:
+  - label: Math. Comp. 1965
+    title: An Algorithm for the Machine Calculation of Complex Fourier Series
+    authors: James W. Cooley · John W. Tukey
+    venue: Mathematics of Computation 19
+    url: https://web.stanford.edu/class/cme324/classics/cooley-tukey.pdf
+    note: FFT 的（再）发现，全文只有 4 页——高斯 1805 年的手稿里已有雏形。
+plain:
+  daily: >-
+    均衡器把一首歌拆成低音、人声、高音各自调节——那就是傅里叶分解，把混在一起的波拆回「配方」。
+  how: >-
+    任何波形都能看成很多个「匀速转圈的点」叠出来的影子；变换就是反推出每个圈的大小和转速。
+    FFT 是把这笔账从 n² 砍到 n log n 的算盘。
+  why: >-
+    JPEG 压图、MP3 压音、5G 调制、MRI
+    成像、地震勘探——你此刻看到这行字，途中至少经过了三次傅里叶变换。
+snippet: fourier
+codeCaption: 二十行真实可运行的 FFT——上图每一帧都在做的事。
+---
+
+傅里叶 1807 年的断言在当时近乎狂妄：**任何周期信号都能拆成正弦波的和**——连方波这种带直角的东西也不例外。拉格朗日当场反对。两百年后我们知道：他基本是对的，而且这个分解是数字文明的通用语言。
+
+真正让它落地的是 1965 年的 FFT：把朴素的 n² 次乘法折叠成 n log n——上一卷「之六」里 1729 维环面上的那场狂欢，正是这个蝶形结构的极限延伸。一个优雅到能画在一张图里的思想，同时是最深理论（调和分析）与最广应用（每秒十亿次的信号处理）的交点，数学史上没有几个。

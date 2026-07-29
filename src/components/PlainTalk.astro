@@ -1,0 +1,17 @@
+---
+interface Props {
+  daily: string;
+  how: string;
+  why: string;
+}
+const { daily, how, why } = Astro.props;
+---
+
+<aside class="plain">
+  <div class="plain-tag kai">说人话</div>
+  <dl>
+    <div class="plain-row"><dt>日常的影子</dt><dd>{daily}</dd></div>
+    <div class="plain-row"><dt>大白话原理</dt><dd>{how}</dd></div>
+    <div class="plain-row"><dt>对现实的意义</dt><dd>{why}</dd></div>
+  </dl>
+</aside>

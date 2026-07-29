@@ -1,0 +1,39 @@
+---
+order: 2
+no: 之二
+title: 最优最小生成树
+en: Pettie–Ramachandran optimal MST
+thesis: 可证明最优——但它的运行时间是多少，没人知道。
+meta: 2002 · Pettie & Ramachandran · 运行时间 = T*(m,n)，数值未知 · 介于 O(m) 与 O(m·α(m,n)) 之间
+vizzes:
+  - name: mst
+    ariaLabel: Kruskal 算法在随机点集上逐边构造最小生成树；被拒绝的边闪烁后消失
+    caption: >-
+      图中跑的是真实的 Kruskal（教科书算法，O(m log m)）：按权重逐边尝试，成环则弃。
+      Pettie–Ramachandran 解决的是另一层问题——所有可能算法里最快的那一个。
+refs:
+  - label: JACM 2002
+    title: An Optimal Minimum Spanning Tree Algorithm
+    authors: Seth Pettie · Vijaya Ramachandran
+    venue: Journal of the ACM 49(1)
+    url: https://doi.org/10.1145/505241.505243
+    note: 可证明最优、运行时间未知的原始论文。
+  - label: PDF · 作者版
+    title: JACM 终稿 PDF
+    authors: web.eecs.umich.edu
+    venue: 全文 PDF
+    url: https://web.eecs.umich.edu/~pettie/papers/jacm-optmsf.pdf
+    note: Pettie 主页上的免费全文。
+plain:
+  daily: 给所有小区铺光纤、让总里程最省——这就是最小生成树，市政规划每天都在解。
+  how: >-
+    把大问题切成极小的碎块；碎块小到能把「所有可能的解法」全部列出来挑最好的。挑出来的一定最优——虽然我们说不出它到底有多快。
+  why: >-
+    「做到最优」和「知道多快」原来是两件事。这条分界线划出来之后，理论计算机科学对「复杂度」这个词的理解都变了。
+snippet: mst
+codeCaption: 用「枚举所有算法」的方式达到最优——于是最优性与可知性脱钩了。
+---
+
+2002 年的这个算法被证明：其运行时间等于 MST 问题的**决策树复杂度下界** T\*(m,n)——也就是说，它可证明最优，任何比较型算法都不可能更快。手法近乎作弊：把图切成极小的微簇，簇小到可以**暴力枚举「所有可能的决策树」**并直接选用最优的那棵——不知道最优决策树长什么样，不妨碍从有限候选里把它选出来。
+
+代价是认识论上的眩晕：T\*(m,n) 到底是多少？可能是 O(m)，也可能带一个反阿克曼因子，无人知晓。一个「最优、但复杂度未知」的算法，逻辑上无懈可击，直觉上极其别扭——我们造出了最快的车，却读不出它的时速表。

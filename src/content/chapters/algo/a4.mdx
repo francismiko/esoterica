@@ -1,0 +1,39 @@
+---
+order: 4
+no: 之四
+title: 线性时间三角剖分
+en: Chazelle's linear-time triangulation
+thesis: 正确、发表、被引用无数次——在实践中是幽灵。
+meta: 1991 · Bernard Chazelle · O(n) · 40+ 页 · 至今无公认完整实现
+vizzes:
+  - name: ear
+    ariaLabel: 一个简单多边形被耳切法逐步三角剖分：候选耳朵高亮，随后切下
+    caption: >-
+      你看到的是真实运行的 O(n²) 耳切法——因为 O(n) 的那一个，三十多年没人成功实现。
+      工业界全部用 O(n log n) 或随机化算法绕行。
+refs:
+  - label: DCG 1991
+    title: Triangulating a Simple Polygon in Linear Time
+    authors: Bernard Chazelle
+    venue: Discrete & Computational Geometry 6
+    url: https://doi.org/10.1007/BF02574703
+    note: 那四十多页本尊。
+  - label: PDF · Princeton
+    title: 线性时间三角剖分（作者稿）
+    authors: cs.princeton.edu
+    venue: 全文 PDF
+    url: https://www.cs.princeton.edu/~chazelle/pubs/polygon-triang.pdf
+    note: Chazelle 主页上的免费全文——欢迎挑战人类首个实现。
+plain:
+  daily: 把一块不规则的地皮切成三角形好丈量、好施工——游戏渲染和地图测绘每秒都在做这件事。
+  how: >-
+    理论最快的切法像一台四十页图纸的钟表：图纸完全正确，但没有一个工匠成功把它装出来过。大家用的都是「慢一点点、但装得出来」的方案。
+  why: >-
+    「数学上正确」和「工程上可得」之间有一道真实的裂缝。给所有迷信「理论最优」的工程师的一剂清醒剂。
+snippet: ear
+codeCaption: 能写下来的那个不是最优的；最优的那个写不下来。与「之一」互为镜像。
+---
+
+简单多边形三角剖分能否线性时间完成，曾是计算几何的圣杯。Chazelle 在 1991 年给出肯定回答：确定性 O(n)，四十多页的构造，精巧到近乎病态——多层次的梯形分解、可合并的可见性结构，每一层都依赖上一层的脆弱不变量。
+
+三十多年过去，**公认没有一个完整忠实的实现存在**。这揭开了理论与实践之间一道罕见的裂缝：一个算法可以在数学上完全正确，同时在工程上不可触及。它的价值反而因此清晰——证明「线性时间是可能的」这件事本身，就是它全部的用途。

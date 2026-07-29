@@ -1,0 +1,44 @@
+---
+order: 4
+no: 之四
+title: 黎曼猜想
+en: Riemann Hypothesis
+thesis: 素数的杂音，可能全部来自同一根弦。
+meta: 1859 Riemann · 千禧年大奖 $1,000,000 · 未解 · 前 10¹³ 个零点全部落在临界线上
+vizzes:
+  - name: riemann
+    ariaLabel: 素数计数台阶与显式公式曲线：随着零点逐个叠加，光滑曲线逐渐贴合台阶
+    caption: >-
+      全部真实计算：墨色是素数台阶 ψ(x)（埃拉托斯特尼筛 + von Mangoldt
+      权重），蓝色是黎曼显式公式。每个 ζ 零点贡献一列波；15
+      个零点逐一叠加，光滑直线长出台阶——素数的位置真的"写"在零点里。
+refs:
+  - label: Clay · 官方题面
+    title: Riemann Hypothesis — Millennium Problems
+    authors: Clay Mathematics Institute
+    venue: claymath.org
+    url: https://www.claymath.org/millennium/riemann-hypothesis/
+    note: 一百万美元悬赏的官方页面与题面陈述。
+  - label: 1859 原文 · 英译
+    title: On the Number of Primes Less Than a Given Magnitude
+    authors: Bernhard Riemann（英译本）
+    venue: claymath.org · PDF
+    url: https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf
+    note: 八页原文。整个解析数论从这里长出来。
+plain:
+  daily: >-
+    听一个和弦，猜出按了哪几个琴键——素数的分布就是那个和弦，ζ
+    零点就是琴键。黎曼给出了乐谱，猜想说：所有琴键排在同一排上。
+  how: >-
+    素数出现的位置看似杂乱，其实等于「一条光滑曲线 +
+    无穷多列波」。猜想断言每列波的振幅都规规矩矩（实部全是 ½），杂音因此有最优的界。
+  why: >-
+    RSA 加密对大素数的信任、无数以「若 RH 成立」开头的定理、解析数论的半壁江山——都押在这句
+    1859 年的旁注上。它是数学中赔率最高的一张欠条。
+snippet: riemann
+codeCaption: 上图蓝线的真实代码。K→∞ 时不是近似，是恒等式。
+---
+
+黎曼 1859 年只写过一篇数论论文，八页，顺手留下一个猜想：ζ 函数所有非平凡零点的实部都等于 ½。这句话为什么值一百万美元？因为**零点的位置决定素数的分布**——上图的显式公式不是比喻，是恒等式：每个零点是一列波，全部波叠加起来，严丝合缝地长出素数的台阶。
+
+猜想若真，素数分布的误差项就被压到理论最小——素数会"尽可能均匀"地出现。数百条定理以"设 RH 成立"开头运行了一个世纪；计算机验证了前 10¹³ 个零点无一偏离。但正如数论学家 Bombieri 所说：没有证明，我们甚至不真正理解自己为什么相信它。

@@ -1,0 +1,59 @@
+---
+import { getCollection } from "astro:content";
+import Sidebar from "../../components/Sidebar.astro";
+import Base from "../../layouts/Base.astro";
+import { VOLUMES, volumeOf } from "../../lib/volumes";
+
+export async function getStaticPaths() {
+  return VOLUMES.map((v) => ({ params: { vol: v.key } }));
+}
+
+const { vol } = Astro.params;
+const volume = volumeOf(vol);
+if (!volume) throw new Error(`Unknown volume: ${vol}`);
+const chapters = (await getCollection("chapters", (c) => c.id.startsWith(`${vol}/`))).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const nav = chapters.map((c) => ({
+  id: c.id.split("/")[1],
+  no: c.data.no,
+  title: c.data.title,
+}));
+---
+
+<Base title={`${volume.name} · 深奥集`} description={volume.note}>
+  <div class="shell">
+    <Sidebar volKey={vol} activeId="" chapters={nav} />
+    <main>
+      <div class="page pagein">
+        <header class="hero">
+          <div>
+            <p class="hero-eyebrow">{volume.eyebrow}</p>
+            <p class="hero-lede" set:html={volume.ledeHtml} />
+            <p class="hero-note">{volume.note}</p>
+            <nav class="toc" aria-label="目录">
+              {
+                nav.map((c, i) => (
+                  <a href={`/${vol}/${c.id}/`} data-key-next={i === 0 ? "" : undefined}>
+                    <span class="toc-no kai">{c.no}</span>
+                    <span>
+                      <span class="toc-title">{c.title}</span>
+                      <span class="toc-thesis">{chapters[i].data.thesis}</span>
+                    </span>
+                  </a>
+                ))
+              }
+            </nav>
+          </div>
+          <div class="tizan kai" aria-hidden="true">
+            {volume.tizan}<small>{volume.tizanSub}</small>
+          </div>
+        </header>
+        <footer class="ba">
+          <p class="kai">{volume.baText}</p>
+          <p class="colophon">{volume.colophon}</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+</Base>

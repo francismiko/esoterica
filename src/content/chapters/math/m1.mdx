@@ -1,0 +1,49 @@
+---
+order: 1
+no: 之一
+title: 三维挂谷猜想
+en: Kakeya conjecture in ℝ³
+thesis: 让一根针指向所有方向，最少需要多大的空间？三维的答案，2025 年才落地。
+meta: 1917 挂谷宗一设问 · 2025 年 2 月 王虹 & Joshua Zahl 证明 · 127 页 · 调和分析半世纪的塔基
+vizzes:
+  - name: kakeya2d
+    ariaLabel: 左：针在圆盘内旋转掉头；右：针沿三尖 deltoid 的真实切弦滑动，扫过面积更小
+    caption: >-
+      针掉头 180°：在圆盘里要 0.785·L²；在三尖 deltoid 里只要
+      0.393·L²——右侧的针沿数值求出的真实切弦滑动（切弦长度恒等于针长，已验证）。
+      Besicovitch 1919：二维面积可以压到任意小。
+  - name: kakeya3d
+    kind: canvas
+    ariaLabel: 三维空间中一族指向各个方向的细管，可拖动旋转
+    caption: >-
+      三维版本（three.js 渲染，可拖动）：每个方向放一根 δ-细管。猜想问：这团管子能压缩到多"薄"？
+      王虹与 Zahl 的回答：怎么压，Hausdorff 维数都必须是 3——一点也省不下来。
+refs:
+  - label: arXiv:2502.17655
+    title: Volume Estimates for Unions of Convex Sets, and the Kakeya Set Conjecture in Three Dimensions
+    authors: Hong Wang · Joshua Zahl
+    venue: arXiv, 2025-02
+    url: https://arxiv.org/abs/2502.17655
+    note: 127 页；三维挂谷猜想在此落地。
+  - label: 陶哲轩 · 解读
+    title: The Three-Dimensional Kakeya Conjecture, after Wang and Zahl
+    authors: Terence Tao
+    venue: terrytao.wordpress.com
+    url: https://terrytao.wordpress.com/2025/02/25/the-three-dimensional-kakeya-conjecture-after-wang-and-zahl/
+    note: 最好的入门路径：陶哲轩的博客长文导读。
+plain:
+  daily: >-
+    在多窄的巷子里能把一根长竹竿掉个头？巷子可以修得七拐八绕来省地皮——挂谷问的就是「省地皮」的极限在哪里。
+  how: >-
+    二维里可以耍赖：把扫过的区域修成极尖的花瓣，面积压到几乎为零。三维里王虹与 Zahl
+    证明耍赖到头了——方向太多，管子彼此逃不开，「体积维度」一分都省不掉。
+  why: >-
+    它不是孤立趣题，而是一座塔的地基：波如何聚焦、CT
+    如何从各角度投影重建人体、信号如何从少量方向恢复——都压在「方向覆盖需要多少空间」这一几何极限上。
+snippet: kakeya
+codeCaption: 一行设问，127 页回答。证明的骨架本身就值得抄录。
+---
+
+1917 年挂谷宗一问：长度为 1 的针在平面上掉个头，最少扫过多大面积？答案出人意料——Besicovitch 证明**面积可以任意小**（但 Davies 证明维数必须是 2）。真正的困兽是三维版本：包含所有方向线段的集合，Hausdorff 维数是否必须等于 3？这个表述一行的问题卡了调和分析五十年。
+
+2025 年 2 月，王虹与 Joshua Zahl 贴出 127 页的证明，解决三维挂谷猜想。核心是对"黏聚"管族的多尺度归纳：管子要么疏散（体积必增），要么跨尺度自相似地聚拢——而聚拢会逼出更低维的子结构，递归导致矛盾。陶哲轩称其为"过去几十年调和分析最激动人心的进展之一"；它上游连着限制性猜想、波动方程、乃至素数分布的估计。

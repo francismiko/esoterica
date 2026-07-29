@@ -1,0 +1,40 @@
+---
+order: 1
+no: 之一
+title: 图子式定理
+en: Robertson–Seymour Graph Minors
+thesis: 我们数学上确定算法存在——但人类可能永远写不出它的代码。
+meta: 1983–2004 · Robertson & Seymour · 《Graph Minors》I–XXIII · 判定 O(n³)，非构造
+vizzes:
+  - name: minor
+    ariaLabel: 左侧：一张图不断做边收缩，演示 minor 操作；右侧：平面图的障碍集 K5 与 K3,3，以及未知的一般障碍集
+    caption: >-
+      左：对一张图反复做「边收缩」——这就是取 minor。右：判定平面性只需检查两个禁用
+      minor（Wagner 定理），这是人类运气好的特例；一般情形的障碍集，存在、有限、未知。
+refs:
+  - label: JCTB 2004 · GM XX
+    title: Graph Minors. XX. Wagner's Conjecture
+    authors: Neil Robertson · Paul D. Seymour
+    venue: J. Combin. Theory Ser. B 92(2)
+    url: https://doi.org/10.1016/j.jctb.2004.08.001
+    note: 二十卷系列的收官之作：证明 Wagner 猜想，图子式定理就此完整。
+  - label: PDF · Princeton
+    title: GM XX 作者公开稿
+    authors: web.math.princeton.edu
+    venue: 全文 PDF
+    url: https://web.math.princeton.edu/~pds/papers/GM20/GM20.pdf
+    note: Seymour 主页上的免费全文。
+plain:
+  daily: >-
+    地铁线路图能不能画在纸上不交叉？高速路网能不能不建立交桥？——这类「图能不能摆成某种样子」的问题，就是它的地盘。
+  how: >-
+    定理保证：每一族「好图」都有一份有限的违禁品清单，逐一查违禁品就能判定。荒诞在于——清单被证明存在，却没有人能把它开出来。
+  why: >-
+    它是芯片布线、网络设计背后的元定理：告诉工程师「这类判定问题原则上都是可解的」，同时也是数学史上「存在但不可得」的最著名标本。
+snippet: minor
+codeCaption: 一段被数学担保存在、却填不上关键常量的程序。
+---
+
+图子式定理说：任何对「取 minor」封闭的图族（比如"能嵌入某个曲面的图"），都由一个**有限障碍集**刻画——图属于该族，当且仅当它不含障碍集中任何一个图作为 minor。配合 O(n³) 的 minor 检测，这直接导出：每个这样的图族都有多项式判定算法。
+
+但二十三篇论文给出的证明是**非构造性**的：它保证障碍集存在，却不告诉你障碍集是什么，也没有任何通用方法能把它算出来。于是出现了计算机科学里最荒诞的局面之一——我们能证明某个 O(n³) 算法存在，却写不出它。「算法」这个概念在这里第一次脱离了「可写下来的程序」。

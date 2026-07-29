@@ -1,0 +1,21 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  authors: string;
+  venue: string;
+  url: string;
+  note?: string;
+}
+const { label, title, authors, venue, url, note } = Astro.props;
+---
+
+<span class="cite">
+  <a class="cite-chip" href={url} target="_blank" rel="noreferrer">◈ {label}</a>
+  <span class="cite-card" role="tooltip">
+    <span class="cite-title">{title}</span>
+    <span class="cite-authors">{authors} · {venue}</span>
+    <span class="cite-url">{url}</span>
+    {note && <span class="cite-note">{note}</span>}
+  </span>
+</span>

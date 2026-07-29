@@ -1,0 +1,40 @@
+---
+interface Props {
+  name: string;
+  kind: "svg" | "canvas";
+  viewBox: string;
+  io: boolean;
+  ariaLabel: string;
+  caption: string;
+}
+const { name, kind, viewBox, io, ariaLabel, caption } = Astro.props;
+---
+
+<figure class:list={[io ? "viz io-flex" : "viz"]} data-viz={name} data-kind={kind}>
+  {
+    kind === "canvas" ? (
+      <>
+        <canvas class="k3d" aria-label={ariaLabel} />
+        <div class="k3d-note" aria-hidden="true" />
+      </>
+    ) : (
+      <svg viewBox={viewBox} role="img" aria-label={ariaLabel} />
+    )
+  }
+  {
+    io && (
+      <div class="io-out">
+        <div class="io-cell">
+          <canvas width="26" height="26" data-io="0" />
+          <span>O₁ = iO(C₁)</span>
+        </div>
+        <div class="io-cell">
+          <canvas width="26" height="26" data-io="1" />
+          <span>O₂ = iO(C₂)</span>
+        </div>
+      </div>
+    )
+  }
+  <button class="replay" type="button">重播</button>
+  <figcaption>{caption}</figcaption>
+</figure>

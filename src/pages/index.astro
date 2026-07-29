@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import { VOLUMES } from "../lib/volumes";
+---
+
+<Base
+  title="深奥集 · 露出水面的证明"
+  description="深奥算法与数学问题的可视化集：真算法驱动的动画、three.js 三维挂谷、论文引用卡。"
+>
+  <div class="home pagein">
+    <div class="home-tizan kai">深奥集<small>露出水面的证明</small></div>
+    <p class="home-lede">
+      代码与公式只是水面之上的部分。这里收集那些水面之下压着整个领域的东西——算法、猜想，与变换。每一篇：一幅真算法驱动的活图、一段行文、一段说人话的白话、一段可考的出处。
+    </p>
+    <div class="home-cards">
+      {
+        VOLUMES.map((m) => (
+          <a class="home-card" href={`/${m.key}/`}>
+            <span class="hc-vol kai">{m.vol}</span>
+            <span class="hc-name">{m.name}</span>
+            <span class="hc-desc">{m.cardDesc}</span>
+            <span class="hc-meta">{m.count} · 进入 →</span>
+          </a>
+        ))
+      }
+      <div class="home-card ghost" aria-disabled="true">
+        <span class="hc-vol kai">卷三</span>
+        <span class="hc-name">待续</span>
+        <span class="hc-desc">物理？博弈？留给下一次对话。</span>
+        <span class="hc-meta">虚位以待</span>
+      </div>
+    </div>
+    <p class="home-foot colophon">
+      楷题宋文 · 图中算法皆真实运行 · ←→ 键盘翻页 · Astro + Bun + three.js
+    </p>
+  </div>
+</Base>

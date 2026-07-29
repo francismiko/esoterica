@@ -1,0 +1,35 @@
+---
+order: 6
+no: 之六
+title: O(n log n) 整数乘法
+en: Harvey–van der Hoeven multiplication
+thesis: 五十年的猜想，闭合在一个 1729 维的环面上。
+meta: 2019 · Harvey & van der Hoeven · O(n log n) · d = 1729 · 仅在天文数字规模后胜出
+vizzes:
+  - name: fft
+    ariaLabel: 八点 FFT 蝶形网络，信号脉冲逐级传播点亮各阶段
+    caption: >-
+      示意为 8 点、3 级的一维 FFT 蝶形网络。Harvey–van der Hoeven 在 1729
+      维环面上做同一件事——是的，1729，那个出租车数。
+refs:
+  - label: HAL 2019
+    title: Integer Multiplication in Time O(n log n)
+    authors: David Harvey · Joris van der Hoeven
+    venue: Annals of Mathematics 193(2), 2021
+    url: https://hal.science/hal-02070778
+    note: 五十年猜想的闭合；1729 维环面在第 4 节登场。
+plain:
+  daily: >-
+    小学竖式乘法，数字翻倍、工作量翻四倍。数大到几百万位（密码学天天在算）时，这个差距就是生死。
+  how: >-
+    把数变成波，乘法就变成波的叠加——叠加可以快到 n log n。最后一块顽固的开销，要到
+    1729 维的空间里才能抹平。
+  why: >-
+    大数乘法是所有加密和科学计算的地基。这项工作宣布了地基的理论极限在哪里——虽然那个极限本身永远不会被实际踩到。
+snippet: fft
+codeCaption: 四行骨架人人会写；抹掉 log log n 用了四十八年。
+---
+
+1971 年 Schönhage–Strassen 达到 O(n log n · log log n) 后猜想：O(n log n) 应是整数乘法的终点。此后近五十年无人撼动那个 log log n。2019 年，Harvey 与 van der Hoeven 把大整数嵌进 **1729 维环面**，用多维 FFT 加高斯重采样（Gaussian resampling）抹掉了最后一个因子。
+
+深奥之处在于严重的不对称：目标（乘法学龄前儿童都懂）与手段（多维调和分析）之间隔着整个数学系。而且它纯属理论——只有当 n 大到天文数字时才开始胜出，宇宙里没有那么多位可乘。但「乘法的真复杂度是 n log n」这个命题，从此从猜想变成了上界。

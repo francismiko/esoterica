@@ -1,0 +1,41 @@
+---
+import { VOLUMES } from "../lib/volumes";
+
+interface Props {
+  volKey: string;
+  activeId: string; // "" = volume landing
+  chapters: { id: string; no: string; title: string }[];
+}
+const { volKey, activeId, chapters } = Astro.props;
+---
+
+<aside class="sidebar">
+  <div class="side-top">
+    <a class="side-brand kai" href="/">深奥集</a>
+    <nav class="side-tabs" aria-label="领域">
+      {
+        VOLUMES.map((m) => (
+          <a href={`/${m.key}/`} class:list={["side-tab", { on: m.key === volKey }]}>
+            {m.name.split(" ")[0]}
+          </a>
+        ))
+      }
+      <span class="side-tab dis" title="留给下一次对话">待续</span>
+    </nav>
+  </div>
+  <nav class="side-list" aria-label="篇目">
+    <a href={`/${volKey}/`} class:list={[{ on: activeId === "" }]}>
+      <span class="kai">卷首</span>
+      <span>目录</span>
+    </a>
+    {
+      chapters.map((c) => (
+        <a href={`/${volKey}/${c.id}/`} class:list={[{ on: activeId === c.id }]}>
+          <span class="kai">{c.no}</span>
+          <span>{c.title}</span>
+        </a>
+      ))
+    }
+  </nav>
+  <p class="side-foot">图中算法皆真实运行</p>
+</aside>

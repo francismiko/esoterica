@@ -16,21 +16,28 @@
 
 ## 技术
 
-- **Bun** — 运行时与打包器，`build.ts` 一个脚本完成 SSR + bundle + 内联，产出单文件 `dist/index.html`
-- **React 19** — 数据驱动的章节结构与 hash 路由；动画本体是框架无关的命令式模块（`src/vizzes.js`）
-- **three.js** — 三维挂谷的 δ-管束场景（可拖动）
-- 手写 CSS design token，亮/暗双主题，`prefers-reduced-motion` 降级
+- **Astro 6** — Content Collections（每章一个 MDX + Zod 校验）、View Transitions 翻页、纯静态输出；文字页零 JS
+- **Bun** — 包管理 / 脚本 / 测试三合一
+- **three.js** — 三维挂谷的 δ-管束场景（可拖动），`dynamic import` 懒加载，只有挂谷页付这份带宽
+- **Biome** — 单工具承担 lint + 格式化（含 `.astro`）；**lefthook** 管 git hooks（commit 轻查，push 重验）
+- 手写 CSS design token，亮/暗双主题，`prefers-reduced-motion` 降级；动画本体是框架无关的命令式模块（`src/lib/vizzes.js`）
 
 ## 开发
 
 ```bash
 bun install
-bun run build     # 产出 dist/index.html（单文件，可直接打开）
+bun run dev       # 本地开发
+bun run build     # 静态构建 → dist/
+bun test          # 算法内核 ground-truth 测试
+bun run lint      # biome check
+bun run check     # astro check（.astro 类型检查）
 ```
+
+新增一章：在 `src/content/chapters/<卷>/` 下新建 `.mdx`（frontmatter 按 `src/content.config.ts` 的 schema），无需改任何布局代码。
 
 ## 部署
 
-Vercel：仓库根目录已含 `vercel.json`（`bun run build.ts` → `dist/`），导入即可。
+Vercel：导入仓库即可（`vercel.json` 已配置 `bun install` + `astro build` → `dist/`），纯静态输出。
 
 ## License
 

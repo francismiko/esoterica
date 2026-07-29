@@ -1,0 +1,40 @@
+---
+order: 5
+no: 之五
+title: 不可区分混淆
+en: Indistinguishability Obfuscation (iO)
+thesis: 若它存在，几乎整座密码学大厦都能从它一个原语造出。
+meta: 2020 · Jain, Lin & Sahai · 首次基于良好假设的构造 · 距实用相隔天文数字的常数
+vizzes:
+  - name: io
+    io: true
+    viewBox: 0 0 420 360
+    ariaLabel: 两个写法不同但功能相同的电路，输入混淆器后输出两块无法区分的噪声
+    caption: >-
+      C₁ 与 C₂ 写法不同、真值表相同。右侧两块输出在每一帧都逐像素一致——「不可区分」的字面演示：你永远无法判断哪块来自哪个电路。
+refs:
+  - label: ePrint 2020/1003
+    title: Indistinguishability Obfuscation from Well-Founded Assumptions
+    authors: Aayush Jain · Huijia Lin · Amit Sahai
+    venue: IACR Cryptology ePrint
+    url: https://eprint.iacr.org/2020/1003
+    note: iO 首次立在公认假设上的完整技术报告。
+  - label: STOC 2021 · DOI
+    title: 同文会议版
+    authors: STOC 2021
+    venue: ACM DL
+    url: https://doi.org/10.1145/3406325.3451093
+    note: 获 STOC 2021 最佳论文。
+plain:
+  daily: 把独家配方锁进保险箱，但任何人照样能用它做菜——吃得到菜，偷不走方子。
+  how: >-
+    只承诺一件事：两个功能一样的程序，混淆之后你分不清谁是谁。就这么一条看似很弱的承诺，被证明足以拼出几乎所有密码工具。
+  why: >-
+    软件知识产权保护、云端委托计算的理论天花板。2020 年那篇论文宣布的不是产品，而是一条宇宙法则：这样的保险箱允许存在。
+snippet: io
+codeCaption: 定义两行，构造七层。深不在代码，在“为什么这样就够了”。
+---
+
+混淆器把程序变成功能等价、但内部结构不可读的形式。iO 的定义看似很弱：只要求**两个功能相同的程序，混淆后计算不可区分**。但这个"弱"定义被证明是密码学的枢纽——由 iO 出发，几乎所有已知密码原语（函数加密、见证加密、可否认加密……）都能被构造出来，因此得名"crypto-complete"。
+
+2020 年 Jain–Lin–Sahai 首次把 iO 立在了公认的困难性假设上：双线性配对上的 DLIN、大域 LPN、NC⁰ 中的 PRG，层层归约七八级。全世界能完整读通这座归约塔的人以两位数计，而其构造离实用还差着天文数字的多项式常数——它此刻的意义是存在性的：**这个世界允许 iO 存在**。

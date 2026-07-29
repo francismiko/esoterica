@@ -1,0 +1,12 @@
+# Light checks on commit, heavy gates on push.
+pre-commit:
+  commands:
+    biome:
+      run: bunx biome check --staged --no-errors-on-unmatched --files-ignore-unknown=true
+
+pre-push:
+  commands:
+    test:
+      run: bun test
+    astro-check:
+      run: bunx astro check
